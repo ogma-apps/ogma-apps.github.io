@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ogma-apps.github.io/sitemap.xml
