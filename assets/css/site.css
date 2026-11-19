@@ -299,7 +299,7 @@ h3, h4 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
 .courses, .promises, .features { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 37.5em) { .courses, .promises, .features { gap: 24px; } .promises, .features { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 56.25em) {
-  .courses { grid-template-columns: repeat(2, 1fr); }
+  .courses { grid-template-columns: repeat(2, 1fr); align-items: start; }
   .promises { grid-template-columns: repeat(4, 1fr); }
   .features { grid-template-columns: repeat(3, 1fr); }
 }
@@ -345,10 +345,29 @@ h3, h4 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
 }
 .facts li { display: inline-flex; align-items: center; gap: 6px; }
 .fact-icon svg { display: block; width: 20px; height: 20px; }
-.play-slot { margin-block-start: 24px; }
-.play-badge { display: block; width: fit-content; margin: 14px; margin-inline-start: 0; border-radius: 8px; }
-.play-badge img { height: 56px; width: auto; }
+.store-slot { display: flex; flex-wrap: wrap; align-items: center; }
+.band .store-slot { margin-block-start: 24px; }
+.play-badge, .app-store-badge { display: block; width: fit-content; margin: 14px; margin-inline-start: 0; }
+.play-badge { border-radius: 8px; }
+.app-store-badge { border-radius: 13px; }
+.play-badge img, .app-store-badge img { height: 56px; width: auto; }
+/* z-index lifts the badge above the card's stretched-link overlay. */
+.course-card .store-slot a { position: relative; z-index: 1; }
 .band .caption { margin-block-start: 16px; }
+.offer {
+  width: fit-content;
+  max-width: 34em;
+  text-wrap: pretty;
+  margin-block-start: 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--accent-container);
+  color: var(--accent-on-container);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 800;
+}
+.band .offer { background: var(--band-cream); color: var(--band-ink); }
 .hero-art {
   position: relative;
   display: grid;
@@ -436,7 +455,9 @@ h3, h4 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
 .rows p + h3 { margin-block-start: 24px; }
 .end-cta { margin-block: 48px 64px; text-align: center; }
 .end-cta .lead { margin-block-start: 16px; }
-.end-cta .play-slot { display: flex; justify-content: center; }
+.end-cta .btn3d { margin-block-start: 24px; }
+.end-cta .caption { margin-block-start: 16px; color: var(--text-secondary); }
+.end-cta .store-slot { justify-content: center; margin-block-start: 24px; }
 .end-cta .play-badge { margin-inline: 14px; }
 .end-cta + .site-footer { margin-block-start: 0; }
 
@@ -538,11 +559,11 @@ tbody th { font-weight: 700; }
 
 /* forced colours */
 @media (forced-colors: active) {
-  .card, .capsule, .eyebrow-capsule, .policy-summary { border: 1px solid CanvasText; }
+  .card, .capsule, .eyebrow-capsule, .policy-summary, .offer { border: 1px solid CanvasText; }
   .btn3d { border: 2px solid ButtonText; box-shadow: none; }
   .hero-ring { display: none; }
   :focus-visible { outline-color: Highlight; }
-  .tile, .play-badge img { forced-color-adjust: none; }
+  .tile, .play-badge img, .app-store-badge img { forced-color-adjust: none; }
 }
 
 /* print */
