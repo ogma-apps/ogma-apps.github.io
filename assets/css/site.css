@@ -347,10 +347,63 @@ h3, h4 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
 .fact-icon svg { display: block; width: 20px; height: 20px; }
 .store-slot { display: flex; flex-wrap: wrap; align-items: center; }
 .band .store-slot { margin-block-start: 24px; }
-.play-badge, .app-store-badge { display: block; width: fit-content; margin: 14px; margin-inline-start: 0; }
-.play-badge { border-radius: 8px; }
-.app-store-badge { border-radius: 13px; }
-.play-badge img, .app-store-badge img { height: 56px; width: auto; }
+.app-store-badge { display: block; width: fit-content; margin: 14px; margin-inline-start: 0; border-radius: 13px; }
+.app-store-badge img { height: 56px; width: auto; }
+.play-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  max-width: 100%;
+  margin: 14px;
+  margin-inline: 0;
+  padding: 0 20px 0 16px;
+  padding-block: 8px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, var(--button-top), var(--button-bottom));
+  box-shadow: 0 2px 0 var(--button-depth), 0 6px 16px -6px var(--button-depth);
+  color: var(--text-on-fill);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  font-weight: 800;
+  text-wrap: balance;
+  text-decoration: none;
+  transition: transform 200ms cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 200ms ease-out;
+}
+.play-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 50%;
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.play-button > * { position: relative; }
+.play-button-icon { flex: none; }
+.band .play-button {
+  background: var(--band-cream);
+  box-shadow: 0 2px 0 var(--band-ink), 0 6px 16px -6px var(--band-ink);
+  color: var(--band-ink);
+}
+.band .play-button::before { background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.7), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .play-button:hover, .play-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--button-depth), 0 10px 22px -6px var(--button-depth);
+  }
+  .band .play-button:hover, .band .play-button:focus-visible { box-shadow: 0 4px 0 var(--band-ink), 0 10px 22px -6px var(--band-ink); }
+  .play-button:hover::before, .play-button:focus-visible::before { left: 110%; transition: left 600ms ease-out; }
+  .play-button:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--button-depth); transition-duration: 80ms; }
+  .band .play-button:active { box-shadow: 0 1px 0 var(--band-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-button { transition: none; }
+  .play-button::before { display: none; }
+  .play-button:hover { box-shadow: 0 4px 0 var(--button-depth), 0 10px 22px -6px var(--button-depth); }
+  .band .play-button:hover { box-shadow: 0 4px 0 var(--band-ink), 0 10px 22px -6px var(--band-ink); }
+}
 /* z-index lifts the badge above the card's stretched-link overlay. */
 .course-card .store-slot a { position: relative; z-index: 1; }
 .band .caption { margin-block-start: 16px; }
@@ -458,7 +511,7 @@ h3, h4 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
 .end-cta .btn3d { margin-block-start: 24px; }
 .end-cta .caption { margin-block-start: 16px; color: var(--text-secondary); }
 .end-cta .store-slot { justify-content: center; margin-block-start: 24px; }
-.end-cta .play-badge { margin-inline: 14px; }
+.end-cta .store-slot > a { margin-inline: 7px; }
 .end-cta + .site-footer { margin-block-start: 0; }
 
 /* support */
@@ -560,10 +613,11 @@ tbody th { font-weight: 700; }
 /* forced colours */
 @media (forced-colors: active) {
   .card, .capsule, .eyebrow-capsule, .policy-summary, .offer { border: 1px solid CanvasText; }
-  .btn3d { border: 2px solid ButtonText; box-shadow: none; }
+  .btn3d, .play-button { border: 2px solid ButtonText; box-shadow: none; }
+  .play-button::before { display: none; }
   .hero-ring { display: none; }
   :focus-visible { outline-color: Highlight; }
-  .tile, .play-badge img, .app-store-badge img { forced-color-adjust: none; }
+  .tile, .app-store-badge img { forced-color-adjust: none; }
 }
 
 /* print */
