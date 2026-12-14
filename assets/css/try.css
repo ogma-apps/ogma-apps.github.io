@@ -1,0 +1,52 @@
+:root {
+  --try-surface: var(--surface-raised);
+  --try-border: var(--border-subtle);
+  --try-radius: 24px;
+  --try-row-gap: 12px;
+  --try-tag-fill: var(--surface-sunken);
+  --try-tag-text: var(--text-secondary);
+  --try-mount-border: var(--border-strong);
+}
+
+.try > .lead { margin-block-start: 16px; color: var(--text-secondary); max-width: var(--prose); }
+.try-courses { margin-block-start: var(--section); }
+.try-courses .course-card h2 { font-size: 1.1875rem; line-height: 1.26; font-weight: 800; }
+.try-courses .course-card h2 a { color: var(--text-primary); text-decoration: none; }
+.try-courses .course-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--try-radius); }
+.try-courses .course-card h2 a:hover { text-decoration: underline 3px var(--text-secondary); text-underline-offset: 4px; }
+
+.try-chapter > .eyebrow { color: var(--accent-text); }
+.try-chapter > h2 { margin-block: 4px 16px; }
+.lesson-list { display: grid; gap: var(--try-row-gap); margin: 0; padding: 0; list-style: none; }
+.lesson-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 56px;
+  padding: 12px 20px;
+  border: 2px solid var(--try-border);
+  border-radius: var(--try-radius);
+  background: var(--try-surface);
+}
+.lesson-title { font-weight: 800; }
+.lesson-tag {
+  padding: 2px 12px;
+  border-radius: 9999px;
+  background: var(--try-tag-fill);
+  color: var(--try-tag-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.lesson-mount {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  margin-block-start: 24px;
+  padding: 24px;
+  border: 2px dashed var(--try-mount-border);
+  border-radius: var(--try-radius);
+  color: var(--text-secondary);
+  text-align: center;
+}
