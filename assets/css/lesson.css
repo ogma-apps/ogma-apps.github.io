@@ -1,3 +1,26 @@
+:root {
+  --frost-pressed: rgb(255 255 255 / 0.86);
+  --frost-selection: rgb(227 243 255 / 0.82);
+  --frost-hair: rgb(43 33 28 / 0.09);
+  --frost-control-line: transparent;
+  --frost-control-edge: var(--frost-edge);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --frost-pressed: rgb(255 255 255 / 0.14);
+    --frost-selection: rgb(15 42 58 / 0.78);
+    --frost-hair: rgb(255 255 255 / 0.1);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --frost-pressed: var(--surface-raised);
+    --frost-selection: var(--selection-container);
+    --frost-hair: var(--border-control);
+    --frost-control-line: var(--border-control);
+    --frost-control-edge: var(--border-control);
+  }
+}
 .vh {
   position: absolute;
   width: 1px;
@@ -8,14 +31,6 @@
 }
 .lens-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 main { position: relative; z-index: 0; }
-.glow {
-  position: absolute;
-  inset: -96px 0 auto 0;
-  z-index: -1;
-  height: 640px;
-  pointer-events: none;
-  background: radial-gradient(90% 100% at 20% 0%, var(--glow), transparent 75%);
-}
 .t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
 .t-title1 { font: var(--type-title1); letter-spacing: var(--type-title1-tracking); }
 .t-title2 { font: var(--type-title2); letter-spacing: var(--type-title2-tracking); }
@@ -194,6 +209,21 @@ dialog.player {
   color: var(--text-primary);
 }
 dialog.player[open] { display: flex; flex-direction: column; }
+dialog.player::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.62;
+  background:
+    radial-gradient(circle 70.85vmin at 17% 6%, var(--field-a), transparent),
+    radial-gradient(circle 61.425vmin at 87.5% 4.5%, var(--field-b), transparent),
+    radial-gradient(circle 54.925vmin at 90% 54%, var(--field-c), transparent),
+    radial-gradient(circle 67.925vmin at 5% 83.5%, color-mix(in srgb, var(--field-d) 80%, transparent), transparent),
+    radial-gradient(circle 48.425vmin at 85% 97%, color-mix(in srgb, var(--field-b) 75%, transparent), transparent);
+}
+dialog.player:has(.transcript)::before { opacity: 0.4; }
 dialog.player::backdrop { background: var(--bg-canvas); }
 .player-column { inline-size: min(100%, var(--size-columnLesson)); margin-inline: auto; }
 .player-top {
@@ -247,11 +277,12 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   display: grid;
   justify-items: center;
   gap: 8px;
+  position: relative;
   padding: 32px 24px;
-  border: 2px solid var(--border-subtle);
+  border: 2px solid var(--frost-line);
   border-radius: var(--radius-bento);
-  background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--border-subtle);
+  background: var(--frost);
+  box-shadow: 0 3px 0 var(--frost-edge);
   text-align: center;
 }
 .word-gloss { color: var(--text-secondary); font: var(--type-title2); font-weight: 700; }
@@ -286,16 +317,17 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   min-width: 48px;
   min-height: 44px;
   margin-block-end: 4px;
+  position: relative;
   padding: 0 14px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: 9999px;
-  background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 4px 0 var(--frost-control-edge);
   color: var(--info-text);
   font: var(--type-callout);
   cursor: pointer;
 }
-.speed:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.speed:active:not(:disabled) { transform: translateY(4px); background: var(--frost-pressed); box-shadow: none; }
 .speed.is-unavailable { display: none; }
 
 /* speakers and bubbles */
@@ -316,12 +348,13 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   flex: 1;
   min-width: 0;
   padding: 12px 14px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: var(--radius-card);
   border-end-start-radius: 4px;
-  background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 3px 0 var(--frost-control-edge);
 }
+.bubble--line { border-color: var(--border-control); background: var(--surface-raised); box-shadow: 0 3px 0 var(--border-control); }
 .bubble > * + * { margin-block-start: 8px; }
 .bubble-row { display: flex; align-items: center; gap: 12px; }
 .bubble-gloss { padding-block-start: 8px; border-block-start: 2px solid var(--border-subtle); color: var(--text-secondary); font: var(--type-callout); }
@@ -337,25 +370,26 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   inline-size: 100%;
   min-height: var(--size-optionMinHeight);
   margin-block-end: 4px;
+  position: relative;
   padding: 14px 16px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: var(--radius-card);
-  background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 4px 0 var(--frost-control-edge);
   color: var(--text-primary);
   font: var(--type-option);
   text-align: start;
   cursor: pointer;
   transition: background-color var(--dur-effectsFast) var(--ease-effectsFast), border-color var(--dur-effectsFast) var(--ease-effectsFast), transform var(--dur-pressUp) var(--ease-pressUp);
 }
-.option:active:not([aria-disabled="true"]) { transform: translateY(4px); box-shadow: none; transition-duration: var(--dur-pressDown); }
+.option:active:not([aria-disabled="true"]) { transform: translateY(4px); background: var(--frost-pressed); box-shadow: none; transition-duration: var(--dur-pressDown); }
 .option-number {
   display: inline-grid;
   place-items: center;
   flex: none;
   width: var(--size-numberBadge);
   height: var(--size-numberBadge);
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-hair);
   border-radius: var(--radius-badge);
   color: var(--text-secondary);
   font-size: 0.875rem;
@@ -363,11 +397,11 @@ dialog.player::backdrop { background: var(--bg-canvas); }
 }
 .option-text { flex: 1; }
 .option-state { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; }
-.option.is-selected { border-color: var(--selection-border); background: var(--selection-container); box-shadow: 0 4px 0 var(--selection-border); color: var(--selection-text); }
+.option.is-selected { border-color: var(--selection-border); background: var(--frost-selection); box-shadow: 0 4px 0 var(--selection-border); color: var(--selection-text); }
 .option.is-selected .option-state::before { content: ""; width: 14px; height: 14px; border-radius: 9999px; background: var(--selection-text); }
 .option.is-correct { border-color: var(--success-border); background: var(--success-container); box-shadow: 0 4px 0 var(--success-border); color: var(--success-on-container); }
 .option.is-wrong { border-color: var(--error-border); background: var(--error-container); box-shadow: 0 4px 0 var(--error-border); color: var(--error-on-container); }
-.option.is-dimmed { border-color: var(--border-subtle); box-shadow: 0 4px 0 var(--border-subtle); color: var(--text-secondary); }
+.option.is-dimmed { border-color: var(--frost-line); box-shadow: 0 4px 0 var(--frost-edge); color: var(--text-secondary); }
 .option[aria-disabled="true"] { cursor: default; }
 .options--chip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
 .option--chip { inline-size: auto; min-height: var(--size-tileMinHeight); padding: 10px 16px; border-radius: var(--radius-tile); }
@@ -377,7 +411,7 @@ dialog.player::backdrop { background: var(--bg-canvas); }
 .options.is-revealed:has(.audio-wrap) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .options--reply.is-revealed:has(.audio-wrap) .option--reply { inline-size: 100%; }
 .player:has(.sheet) .player-region { padding-block-end: 60svh; }
-.question-card { padding: 20px; border: 2px solid var(--border-subtle); border-radius: var(--radius-bento); background: var(--surface-raised); box-shadow: 0 3px 0 var(--border-subtle); }
+.question-card { position: relative; padding: 20px; border: 2px solid var(--frost-line); border-radius: var(--radius-bento); background: var(--frost); box-shadow: 0 3px 0 var(--frost-edge); }
 .question-card > * + * { margin-block-start: 4px; }
 .eyebrow { font: var(--type-eyebrow); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; }
 .blank {
@@ -407,7 +441,7 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   padding: 16px;
   border: 2px solid var(--border-control);
   border-radius: var(--radius-card);
-  background: var(--surface-raised);
+  background: var(--frost-sunken);
   box-shadow: 0 4px 0 var(--border-control);
   color: var(--text-primary);
   font: var(--type-prompt);
@@ -415,7 +449,7 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   scroll-margin-block-end: calc(var(--kb-inset, 0px) + 96px);
 }
 .field::placeholder { color: var(--text-secondary); }
-.field:focus { outline: none; border-color: var(--selection-border); box-shadow: 0 4px 0 var(--selection-border); }
+.field:focus { outline: none; border-color: var(--selection-border); background: var(--surface-raised); box-shadow: 0 4px 0 var(--selection-border); }
 .field:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .field.is-correct { border-color: var(--success-border); box-shadow: 0 4px 0 var(--success-border); }
 .field.is-wrong { border-color: var(--error-border); box-shadow: 0 4px 0 var(--error-border); }
@@ -423,16 +457,17 @@ dialog.player::backdrop { background: var(--bg-canvas); }
 .key {
   min-inline-size: max(44px, 2.75em);
   min-height: 44px;
+  position: relative;
   margin-block-end: 4px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: var(--radius-tile);
-  background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 4px 0 var(--frost-control-edge);
   color: var(--text-primary);
   font: var(--type-option);
   cursor: pointer;
 }
-.key:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.key:active:not(:disabled) { transform: translateY(4px); background: var(--frost-pressed); box-shadow: none; }
 
 /* wordbank */
 .answer-area {
@@ -445,16 +480,17 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   background: repeating-linear-gradient(to bottom, transparent 0 64px, var(--border-subtle) 64px 66px);
 }
 .bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
-.slot { display: inline-flex; min-height: var(--size-tileMinHeight); min-width: 48px; border-radius: var(--radius-tile); background: var(--surface-track); }
+.slot { display: inline-flex; min-height: var(--size-tileMinHeight); min-width: 48px; border-radius: var(--radius-tile); background: var(--frost-sunken); }
 .slot:has(.wb-tile) { background: none; }
 .wb-tile {
   min-height: var(--size-tileMinHeight);
   margin-block-end: 4px;
+  position: relative;
   padding: 10px 16px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: var(--radius-tile);
-  background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 4px 0 var(--frost-control-edge);
   color: var(--text-primary);
   font: var(--type-option);
   cursor: pointer;
@@ -472,11 +508,12 @@ dialog.player::backdrop { background: var(--bg-canvas); }
   gap: 8px;
   min-height: var(--size-optionMinHeight);
   margin-block-end: 4px;
+  position: relative;
   padding: 12px 14px;
-  border: 2px solid var(--border-control);
+  border: 2px solid var(--frost-control-line);
   border-radius: var(--radius-card);
-  background: var(--surface-raised);
-  box-shadow: 0 4px 0 var(--border-control);
+  background: var(--frost);
+  box-shadow: 0 4px 0 var(--frost-control-edge);
   color: var(--text-primary);
   font: var(--type-option);
   text-align: start;
@@ -487,7 +524,7 @@ dialog.player::backdrop { background: var(--bg-canvas); }
 .pair-audio { display: inline-grid; color: var(--info-text); }
 .pair-state { display: inline-grid; flex: none; }
 .pair-state .ic { width: 16px; height: 16px; }
-.pair.is-selected { border-color: var(--selection-border); background: var(--selection-container); box-shadow: 0 4px 0 var(--selection-border); color: var(--selection-text); }
+.pair.is-selected { border-color: var(--selection-border); background: var(--frost-selection); box-shadow: 0 4px 0 var(--selection-border); color: var(--selection-text); }
 .pair.is-wrong { border-color: var(--error-border); background: var(--error-container); box-shadow: 0 4px 0 var(--error-border); color: var(--error-on-container); }
 .pair.is-matched { border-color: var(--border-subtle); background: var(--surface-sunken); box-shadow: none; color: var(--text-secondary); transform: translateY(4px); cursor: default; }
 @media (max-width: 20em) { .pairs { grid-template-columns: 1fr; } }
@@ -659,8 +696,31 @@ dialog.alert::backdrop { background: var(--scrim); }
     animation-delay: 0s !important;
   }
 }
-@media (prefers-contrast: more) {
-  .glow { display: none; }
+.option::before, .pair::before, .wb-tile::before, .key::before, .speed::before, .bubble::before, .word-card::before, .question-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom right, var(--frost-rim-start), var(--frost-rim-mid) 38%, var(--frost-rim-end));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.option.is-dimmed::before { opacity: 0.6; }
+:is(.option, .pair):is(.is-selected, .is-correct, .is-wrong, .is-matched)::before, .wordbank:is(.is-correct, .is-wrong) .answer-area .wb-tile::before, .bubble--line::before { display: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .option::before, .pair::before, .wb-tile::before, .key::before, .speed::before, .bubble::before, .word-card::before, .question-card::before { display: none; }
+  .slot { background: var(--surface-track); }
+  .field { background: var(--surface-raised); }
+}
+/* Without a mask the rim gradient would paint over the whole control, so drop it. */
+@supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .option::before, .pair::before, .wb-tile::before, .key::before, .speed::before, .bubble::before, .word-card::before, .question-card::before { display: none; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  dialog.player::before { display: none; }
 }
 @media (forced-colors: active) {
   .option.is-selected, .pair.is-selected { outline: 3px solid Highlight; }
