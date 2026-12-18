@@ -43,7 +43,7 @@
   --frost-amb-tint: #8F2E12;
   --frost-edge: color-mix(in srgb, var(--frost-edge-tint) 30%, transparent);
   --frost-amb: color-mix(in srgb, var(--frost-amb-tint) 22%, transparent);
-  --focus: #0B73AE;
+  --focus: #00659B;
   --focus-on-band: #FFFFFF;
   --margin: 20px;
   --section: 48px;
