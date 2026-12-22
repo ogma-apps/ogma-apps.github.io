@@ -147,7 +147,7 @@ a {
 @media (prefers-contrast: more) { a { text-decoration-thickness: 2px; } }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .band :focus-visible { outline-color: var(--focus-on-band); }
-.es { font-weight: 800; }
+.target-word { font-weight: 800; }
 .nowrap { white-space: nowrap; }
 [lang="es-ES"] { text-transform: none; }
 
