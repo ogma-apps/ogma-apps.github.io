@@ -1,7 +1,7 @@
 # ogma-apps.github.io
 
-Website for the Ogma language apps: https://ogma-apps.github.io/
+Website for the Ogma language apps: https://ogmaapps.com/ (also served at https://ogma-apps.github.io/)
 
-Privacy policy: https://ogma-apps.github.io/privacy/
+Privacy policy: https://ogmaapps.com/privacy/
 
-Contact: ogma.apps@gmail.com
+Contact: support@ogmaapps.com
